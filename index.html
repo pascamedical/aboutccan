@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Centre for Cognitive and Affective Neuroscience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1B365D;
+            --secondary-color: #45A29E;
+            --accent-color: #FF6B6B;
+            --text-dark: #2C3E50;
+            --text-light: #ffffff;
+            --gray-light: #F8F9FA;
+            --gray-medium: #E9ECEF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        .brain-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+            color: var(--accent-color);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            background: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-tabs .container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 20px 30px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-button:hover {
+            color: var(--primary-color);
+            background: var(--gray-light);
+        }
+
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+            background: var(--text-light);
+        }
+
+        .content-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .content-section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .welcome-intro {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: var(--text-light);
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-card .icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        .info-card p {
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        .focus-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .focus-item {
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--gray-medium) 100%);
+            padding: 30px 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .focus-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+        }
+
+        .focus-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .focus-item:hover h4 {
+            color: var(--text-light);
+        }
+
+        .projects-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .projects-list li {
+            background: var(--gray-light);
+            margin-bottom: 15px;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .projects-list li:hover {
+            background: var(--primary-color);
+            color: var(--text-light);
+            transform: translateX(10px);
+        }
+
+        .projects-list li strong {
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .brain-icon {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .tab-button {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-areas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brain-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1>Centre for Cognitive and Affective Neuroscience</h1>
+                <p class="subtitle">Advancing understanding of the human brain, behavior, and emotion in Africa</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <div class="container">
+            <button class="tab-button active" onclick="showTab('about')">ABOUT</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- About Tab Content -->
+            <div id="about" class="content-section active">
+                <h2 class="section-title">Welcome to CCAN</h2>
+                <p class="welcome-intro">
+                    The Center for Cognitive and Affective Neuroscience (CCAN) is a multidisciplinary hub dedicated to advancing understanding of the human brain, behavior, and emotion in Africa. Rooted in cutting-edge research and real-world impact, CCAN bridges science, innovation, and compassion to transform lives — particularly in low-resource and diverse cultural contexts.
+                </p>
+
+                <div class="cards-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-eye icon"></i>Our Vision</h3>
+                        <p>To be a leading center of excellence in cognitive and affective neuroscience research, education, and translational innovation — enhancing mental wellbeing, learning, and neurodiversity inclusion in Africa across the lifespan.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-bullseye icon"></i>Our Mission</h3>
+                        <p>CCAN is committed to:</p>
+                        <ul style="margin-top: 15px; padding-left: 20px; line-height: 1.8;">
+                            <li>Advancing scientific knowledge on the brain mechanisms cognition, emotion, and behavior.</li>
+                            <li>Promoting evidence-based interventions for neurodevelopmental and mental health challenges.</li>
+                            <li>Integrating neuroscience with digital innovation to improve learning and wellbeing.</li>
+                            <li>Building local and global research capacity through collaboration, training, and open science.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--primary-color); margin: 60px 0 30px; text-align: center;">Focus Areas</h3>
+                
+                <div class="focus-areas">
+                    <div class="focus-item">
+                        <h4><i class="fas fa-brain" style="margin-right: 10px;"></i>Cognitive Functioning & Learning</h4>
+                        <p>Exploring memory, attention, executive functioning, and learning processes in children and adults.</p>
+                    </div>
+                    
+                    <div class="focus-item">
+                        <h4><i class="fas fa-heart" style="margin-right: 10px;"></i>Emotion & Mental Health</h4>
+                        <p>Investigating affective processes and their role in mental wellbeing, resilience, and socio-emotional development.</p>
+                    </div>
+                    
+                    <div class="focus-item">
+                        <h4><i class="fas fa-users" style="margin-right: 10px;"></i>Neurodiversity & Inclusion</h4>
+                        <p>Studying conditions like ADHD, autism, and learning disabilities with an emphasis on inclusion, support, and empowerment.</p>
+                    </div>
+                    
+                    <div class="focus-item">
+                        <h4><i class="fas fa-laptop-code" style="margin-right: 10px;"></i>Digital Neuroscience & Intervention</h4>
+                        <p>Developing and evaluating tech-based tools (AI, VR, apps) to support cognition, emotion, and behavior.</p>
+                    </div>
+                    
+                    <div class="focus-item">
+                        <h4><i class="fas fa-globe-africa" style="margin-right: 10px;"></i>Lifespan & Cultural Neuroscience</h4>
+                        <p>Understanding how cognitive and emotional processes develop across the lifespan and across cultural contexts.</p>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--primary-color); margin: 60px 0 30px; text-align: center;">Current Projects</h3>
+                
+                <ul class="projects-list">
+                    <li>
+                        <strong><i class="fas fa-child" style="margin-right: 10px; color: var(--accent-color);"></i>Child Functioning Studies</strong>
+                        Comprehensive research on cognitive and emotional development in children across diverse African contexts.
+                    </li>
+                    <li>
+                        <strong><i class="fas fa-user-md" style="margin-right: 10px; color: var(--accent-color);"></i>NEPAS – NeuroWellness and Personalized Support for Neurodivergent Individuals</strong>
+                        Innovative approaches to supporting neurodivergent individuals through personalized interventions and wellness strategies.
+                    </li>
+                    <li>
+                        <strong><i class="fas fa-digital-tachograph" style="margin-right: 10px; color: var(--accent-color);"></i>Digital Transformation for Neurodiversity Inclusion in Africa and Asia (AAN-DI)</strong>
+                        Leveraging digital technologies to promote neurodiversity inclusion across African and Asian communities.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all content sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected content section
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and focus items
+        document.querySelectorAll('.info-card, .focus-item, .projects-list li').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add loading animation to tab switches
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.innerHTML = '<span class="loading"></span>';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
